@@ -1,0 +1,13 @@
+<resources>
+    <string name="app_name">Expense Tracker</string>
+    <string name="nav_expenses">Expenses</string>
+    <string name="nav_breakdown">Breakdown</string>
+    <string name="notification_channel_name">Expense category prompts</string>
+    <string name="notification_channel_description">Prompts to tag a category right after an Axis Bank transaction SMS arrives</string>
+    <string name="notification_action_add_category">Add category</string>
+    <string name="notification_reply_label">Category</string>
+    <string name="notification_content_text">Tap to add a category</string>
+    <string name="notification_saved_as">Saved as \"%1$s\"</string>
+    <string name="permission_rationale">Expense Tracker needs SMS access to detect Axis Bank transaction alerts, and notification access to prompt you for a category right away.</string>
+    <string name="permission_denied_banner">SMS permission is off, so new transactions won\'t be detected. Tap to open settings.</string>
+</resources>

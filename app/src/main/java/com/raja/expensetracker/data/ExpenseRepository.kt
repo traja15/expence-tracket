@@ -1,8 +1,11 @@
 package com.raja.expensetracker.data
 
+import androidx.room.withTransaction
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.first
 
 class ExpenseRepository(
+    private val database: AppDatabase,
     private val expenseDao: ExpenseDao,
     private val categoryDao: CategoryDao
 ) {
@@ -39,5 +42,27 @@ class ExpenseRepository(
         merged.addAll(usedByFrequency)
         merged.addAll(allDeclared)
         return merged.take(limit)
+    }
+
+    fun getAvailableYears(): Flow<List<Int>> = expenseDao.getDistinctYears()
+
+    fun getMonthlyTotals(year: Int): Flow<List<MonthlyTotal>> =
+        expenseDao.getMonthlyTotalsForYear(year.toString())
+
+    fun getCategoryBreakdown(year: Int, month: Int?): Flow<List<CategorySpend>> =
+        expenseDao.getDebitSpendByCategoryForPeriod(year.toString(), month?.let { "%02d".format(it) })
+
+    suspend fun deleteExpenses(ids: Set<Long>) = expenseDao.deleteByIds(ids.toList())
+
+    suspend fun exportSnapshot(): Pair<List<Category>, List<Expense>> =
+        categoryDao.getAll().first() to expenseDao.getAllExpenses().first()
+
+    suspend fun replaceAllData(categories: List<Category>, expenses: List<Expense>) {
+        database.withTransaction {
+            expenseDao.deleteAll()
+            categoryDao.deleteAll()
+            categoryDao.insertAll(categories)
+            expenseDao.insertAll(expenses)
+        }
     }
 }

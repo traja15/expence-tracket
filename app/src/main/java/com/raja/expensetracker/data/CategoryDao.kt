@@ -20,4 +20,10 @@ interface CategoryDao {
 
     @Query("DELETE FROM categories WHERE id = :id")
     suspend fun delete(id: Long)
+
+    @Insert(onConflict = OnConflictStrategy.IGNORE)
+    suspend fun insertAll(categories: List<Category>): List<Long>
+
+    @Query("DELETE FROM categories")
+    suspend fun deleteAll()
 }

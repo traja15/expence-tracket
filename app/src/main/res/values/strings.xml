@@ -3,6 +3,10 @@
     <string name="nav_expenses">Expenses</string>
     <string name="nav_breakdown">Breakdown</string>
     <string name="nav_categories">Categories</string>
+    <string name="nav_reports">Reports</string>
+    <string name="more_options">More options</string>
+    <string name="menu_manage_expenses">Manage &amp; delete expenses</string>
+    <string name="menu_backup_restore">Backup &amp; restore</string>
     <string name="notification_channel_name">Expense category prompts</string>
     <string name="notification_channel_description">Prompts to tag a category right after an Axis Bank transaction SMS arrives</string>
     <string name="notification_action_add_category">Add category</string>

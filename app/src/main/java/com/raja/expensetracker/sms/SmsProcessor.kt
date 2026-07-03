@@ -8,7 +8,12 @@ import com.raja.expensetracker.notification.NotificationHelper
 /** Shared by the real [SmsReceiver] and the debug-only test broadcast receiver. */
 object SmsProcessor {
 
-    suspend fun process(context: Context, sender: String, body: String) {
+    suspend fun process(
+        context: Context,
+        sender: String,
+        body: String,
+        timestamp: Long = System.currentTimeMillis()
+    ) {
         if (!SmsParser.AXIS_SENDER_REGEX.containsMatchIn(sender)) return
         val parsed = SmsParser.parse(body) ?: return
 
@@ -18,7 +23,7 @@ object SmsProcessor {
                 amountMinorUnits = parsed.amountMinorUnits,
                 type = parsed.type,
                 category = null,
-                timestamp = System.currentTimeMillis(),
+                timestamp = timestamp,
                 rawSmsBody = body,
                 senderAddress = sender,
                 merchant = parsed.merchant

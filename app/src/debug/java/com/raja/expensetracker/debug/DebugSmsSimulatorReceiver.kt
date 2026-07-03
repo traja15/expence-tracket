@@ -20,12 +20,13 @@ class DebugSmsSimulatorReceiver : BroadcastReceiver() {
         if (intent.action != ACTION_SIMULATE_SMS) return
         val sender = intent.getStringExtra(EXTRA_SENDER) ?: "AD-AXISBK"
         val body = intent.getStringExtra(EXTRA_BODY) ?: return
+        val timestamp = intent.getLongExtra(EXTRA_TIMESTAMP, System.currentTimeMillis())
 
         val pendingResult = goAsync()
         val app = context.applicationContext as ExpenseTrackerApp
         app.applicationScope.launch(Dispatchers.IO) {
             try {
-                SmsProcessor.process(context, sender, body)
+                SmsProcessor.process(context, sender, body, timestamp)
             } finally {
                 pendingResult.finish()
             }
@@ -36,5 +37,6 @@ class DebugSmsSimulatorReceiver : BroadcastReceiver() {
         const val ACTION_SIMULATE_SMS = "com.raja.expensetracker.DEBUG_SIMULATE_SMS"
         const val EXTRA_SENDER = "sender"
         const val EXTRA_BODY = "body"
+        const val EXTRA_TIMESTAMP = "timestamp"
     }
 }

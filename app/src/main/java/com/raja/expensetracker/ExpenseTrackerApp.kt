@@ -13,7 +13,7 @@ class ExpenseTrackerApp : Application() {
 
     val repository: ExpenseRepository by lazy {
         val db = AppDatabase.getInstance(this)
-        ExpenseRepository(db.expenseDao(), db.categoryDao())
+        ExpenseRepository(db, db.expenseDao(), db.categoryDao())
     }
 
     override fun onCreate() {

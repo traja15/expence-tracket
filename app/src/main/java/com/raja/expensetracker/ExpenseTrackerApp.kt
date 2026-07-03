@@ -12,7 +12,8 @@ class ExpenseTrackerApp : Application() {
     val applicationScope = CoroutineScope(SupervisorJob())
 
     val repository: ExpenseRepository by lazy {
-        ExpenseRepository(AppDatabase.getInstance(this).expenseDao())
+        val db = AppDatabase.getInstance(this)
+        ExpenseRepository(db.expenseDao(), db.categoryDao())
     }
 
     override fun onCreate() {

@@ -27,7 +27,7 @@ class ExpenseListViewModel(private val repository: ExpenseRepository) : ViewMode
 
     private fun refreshTopCategories() {
         viewModelScope.launch {
-            _topCategories.value = repository.getTopCategories(8)
+            _topCategories.value = repository.getSuggestedCategories(8)
         }
     }
 
